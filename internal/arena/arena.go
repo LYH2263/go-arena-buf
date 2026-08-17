@@ -6,4 +6,4 @@ func (a *Arena) Alloc(n int) []byte {
 	a.off += n
 	return b
 }
-func (a *Arena) Reset() { a.off = 0 }
+func (a *Arena) Reset() { a.buf = make([]byte, cap(a.buf)); a.off = 0 }
